@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Low-Poly Portfolio</title>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f1115;
+        --panel: #171a21;
+        --border: #2a303c;
+        --text: #e6e9ef;
+        --muted: #9aa3b2;
+        --accent: #7aa2f7;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 1.25rem;
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+      }
+      .title { font-size: 1rem; font-weight: 600; }
+      .subtitle { font-size: 0.8rem; color: var(--muted); }
+      .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      select, button {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.45rem 0.7rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+      main { position: relative; width: 100%; height: 100%; min-height: 75vh; }
+      model-viewer {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top, #1d222c, var(--bg));
+      }
+      .status {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+        padding: 0.4rem 0.7rem;
+        border-radius: 6px;
+        background: rgba(15, 17, 21, 0.88);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="title">Low-Poly 3D Portfolio</div>
+        <div class="subtitle" id="model-notes">Interactive 3D Viewer</div>
+      </div>
+      <div class="controls">
+        <label for="asset-select" class="subtitle">Model:</label>
+        <select id="asset-select"></select>
+        <button id="autorotate-btn" type="button" aria-pressed="true">Auto-rotate</button>
+        <button id="reset-btn" type="button">Reset camera</button>
+      </div>
+    </header>
+    <main>
+      <model-viewer
+        id="viewer"
+        camera-controls
+        auto-rotate
+        shadow-intensity="1"
+        exposure="1.0"
+        environment-image="neutral"
+        alt="3D low-poly model"
+      ></model-viewer>
+      <div class="status" id="status">Loading models.json...</div>
+    </main>
+    <script>
+      const select = document.getElementById("asset-select");
+      const viewer = document.getElementById("viewer");
+      const autorotateBtn = document.getElementById("autorotate-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const statusEl = document.getElementById("status");
+      const notesEl = document.getElementById("model-notes");
+      let models = [];
+
+      function loadModel(index) {
+        const item = models[index];
+        if (!item) return;
+        statusEl.textContent = `Loading ${item.file}...`;
+        notesEl.textContent = item.notes || "Interactive 3D Viewer";
+        viewer.src = `./assets/${encodeURIComponent(item.file)}`;
+      }
+
+      async function init() {
+        try {
+          const res = await fetch("./models.json", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          models = await res.json();
+          if (!models.length) {
+            statusEl.textContent = "Add your .glb filenames to models.json.";
+            return;
+          }
+          models.forEach((m, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = m.name || m.file;
+            select.appendChild(opt);
+          });
+          loadModel(0);
+        } catch {
+          statusEl.textContent = "Could not load models.json.";
+        }
+      }
+
+      select.addEventListener("change", () => loadModel(Number(select.value)));
+      autorotateBtn.addEventListener("click", () => {
+        const enabled = !viewer.hasAttribute("auto-rotate");
+        viewer.toggleAttribute("auto-rotate", enabled);
+        autorotateBtn.setAttribute("aria-pressed", String(enabled));
+      });
+      resetBtn.addEventListener("click", () => {
+        viewer.cameraOrbit = "auto auto auto";
+        viewer.fieldOfView = "auto";
+        viewer.jumpCameraToGoal();
+      });
+      viewer.addEventListener("load", () => {
+        const current = models[Number(select.value)];
+        statusEl.textContent = current ? `Loaded: ${current.file}` : "Loaded";
+      });
+      viewer.addEventListener("error", () => {
+        const current = models[Number(select.value)];
+        statusEl.textContent = current
+          ? `Could not find ./assets/${current.file} — check filename and casing.`
+          : "Failed to load model.";
+      });
+
+      init();
+    </script>
+  </body>
+</html>
