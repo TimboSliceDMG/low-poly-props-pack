@@ -3,6 +3,6 @@
   { "file": "PineTree.glb", "name": "Pine Tree", "notes": "Low-poly forest prop" },
   { "file": "LowPolyTree.glb", "name": "Low-Poly Tree", "notes": "Low-poly forest prop" },
   { "file": "LowPolyBush.glb", "name": "Low-Poly Bush", "notes": "Low-poly forest prop" },
-  { "file": "ForrestRock.glb", "name": "Forest Rock", "notes": "Low-poly forest prop" },
+  { "file": "ForestRock.glb", "name": "Forest Rock", "notes": "Low-poly forest prop" },
   { "file": "FallenLog.glb", "name": "Fallen Log", "notes": "Low-poly forest prop" }
 ]
