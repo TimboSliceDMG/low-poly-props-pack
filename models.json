@@ -1,8 +1,8 @@
 [
-  { "file": "MushroomCluster.glb", "name": "First Model", "notes": "Low-poly asset" }
-  { "file": "PineTree.glb", "name": "Second Model", "notes": "Low-poly asset" }
-  { "file": "LowPolyTree.glb", "name": "First Model", "notes": "Low-poly asset" }
-  { "file": "LowPolyBush.glb", "name": "Second Model", "notes": "Low-poly asset" }
-  { "file": "ForrestRock.glb", "name": "First Model", "notes": "Low-poly asset" }
-  { "file": "FallenLog.glb", "name": "Second Model", "notes": "Low-poly asset" }
+  { "file": "MushroomCluster.glb", "name": "Mushroom Cluster", "notes": "Low-poly forest prop" },
+  { "file": "PineTree.glb", "name": "Pine Tree", "notes": "Low-poly forest prop" },
+  { "file": "LowPolyTree.glb", "name": "Low-Poly Tree", "notes": "Low-poly forest prop" },
+  { "file": "LowPolyBush.glb", "name": "Low-Poly Bush", "notes": "Low-poly forest prop" },
+  { "file": "ForrestRock.glb", "name": "Forest Rock", "notes": "Low-poly forest prop" },
+  { "file": "FallenLog.glb", "name": "Fallen Log", "notes": "Low-poly forest prop" }
 ]
