@@ -151,7 +151,7 @@
       viewer.addEventListener("error", () => {
         const current = models[Number(select.value)];
         statusEl.textContent = current
-          ? `Could not find ./assets/${current.file} — check filename and casing.`
+          ? `Could not find ./assets/${current.file} - check filename and casing.`
           : "Failed to load model.";
       });
 
